@@ -1,0 +1,24 @@
+version: 0.2
+
+phases:
+  install:
+    runtime-versions:
+      python: 3.11
+    commands:
+      - echo "Terraform yuklenir..."
+      - curl -s -qL https://releases.hashicorp.com/terraform/1.9.8/terraform_1.9.8_linux_amd64.zip -o terraform.zip
+      - unzip -q terraform.zip -d /usr/local/bin/
+      - rm terraform.zip
+      - terraform version
+  pre_build:
+    commands:
+      - echo "Terraform init ve validate icra olunur..."
+      - terraform init -input=false
+      - terraform validate
+  build:
+    commands:
+      - echo "Terraform plan yaradilir..."
+      - terraform plan -input=false -out=tfplan
+artifacts:
+  files:
+    - '**/*'
