@@ -15,7 +15,7 @@ resource "aws_vpc" "medine_vpc" {
 resource "aws_subnet" "medine_subnet" {
   vpc_id                  = aws_vpc.medine_vpc.id
   cidr_block              = var.subnet_cidr
-  availability_zone       = "eu-north-1a"
+  availability_zone       = var.availability_zone
   map_public_ip_on_launch = true
 
   tags = {
@@ -40,6 +40,14 @@ resource "aws_security_group" "medine_sg" {
     description = "Allow HTTP traffic"
     from_port   = 80
     to_port     = 80
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+
+  ingress {
+    description = "Allow HTTPS traffic"
+    from_port   = 443
+    to_port     = 443
     protocol    = "tcp"
     cidr_blocks = ["0.0.0.0/0"]
   }
