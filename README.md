@@ -1,0 +1,1 @@
+# medine-teymurova-terraform-pipeline
