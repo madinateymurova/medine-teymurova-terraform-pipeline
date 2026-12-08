@@ -15,7 +15,7 @@ resource "aws_vpc" "medine_vpc" {
 resource "aws_subnet" "medine_subnet" {
   vpc_id                  = aws_vpc.medine_vpc.id
   cidr_block              = var.subnet_cidr
-  availability_zone       = var.availability_zone
+  availability_zone       = "eu-north-1a"
   map_public_ip_on_launch = true
 
   tags = {
