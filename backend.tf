@@ -10,7 +10,11 @@ terraform {
 
   backend "s3" {
     bucket = "medine-teymurova-tf-state-2026"
-    key    = "lab5/terraform.tfstate"
-    region = "us-east-1"
+    key    = "terraform.tfstate"
+    region = "eu-north-1"
   }
+}
+
+provider "aws" {
+  region = "eu-north-1"
 }
